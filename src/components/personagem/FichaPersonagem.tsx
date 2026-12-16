@@ -13,6 +13,7 @@ import { ImportadorMagia } from '@/components/personagem/ImportadorMagia'
 import { ModalLevelUp } from '@/components/personagem/ModalLevelUp'
 import { ModalCompendioItens, type ItemCompendioEscolhido } from '@/components/personagem/ModalCompendioItens'
 import { RecursosClasse } from '@/components/personagem/RecursosClasse'
+import { CharacterImageUploader } from '@/components/personagem/CharacterImageUploader'
 import { createClient } from '@/lib/supabase/client'
 import { useBatalha } from '@/store/batalha'
 import { useOnline } from '@/hooks/useOnline'
@@ -1486,12 +1487,16 @@ export function FichaPersonagem({ personagem: p, onAtualizar }: FichaPersonagemP
             <div className="space-y-3">
               <PainelGrimorio titulo="Aparência Física" compacto>
                 <div className="mb-2">
-                  <label className="text-[var(--text3)] text-[9px] font-cinzel uppercase">URL da Imagem</label>
-                  <input type="url" value={dados.imagem_url ?? ''} onChange={e => atualizar('imagem_url', e.target.value)} className="w-full input-dd text-sm mt-1" placeholder="https://..." />
-                  {dados.imagem_url && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={dados.imagem_url} alt={dados.nome} className="w-full h-28 object-cover rounded mt-2 border border-[var(--border)]" onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
-                  )}
+                  <label className="text-[var(--text3)] text-[9px] font-cinzel uppercase mb-1 block">Imagem</label>
+                  <CharacterImageUploader
+                    personagemId={p.id}
+                    nome={dados.nome}
+                    imagemUrl={dados.imagem_url ?? null}
+                    portraitUrl={dados.portrait_url ?? null}
+                    podeEditar={podeEditar}
+                    onChange={campos => setDados(d => ({ ...d, ...campos }))}
+                  />
+
                 </div>
                 <div>
                   <label className="text-[var(--text3)] text-[9px] font-cinzel uppercase">Descrição da Aparência</label>

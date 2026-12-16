@@ -348,6 +348,7 @@ export interface Personagem {
   visibilidade?: string | null
   visibilidade_jogador_id?: string | null
   imagem_url: string | null
+  portrait_url?: string | null
   classe: string | null
   nivel: number
   antecedente: string | null

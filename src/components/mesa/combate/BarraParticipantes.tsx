@@ -49,7 +49,7 @@ export function BarraParticipantes({
       >
         <div className="rounded-full p-0.5" style={{ boxShadow: anel }}>
           <div className="relative">
-            <Avatar nome={c.nome} imagemUrl={info?.imagem_url} tamanho={44} />
+            <Avatar nome={c.nome} imagemUrl={info?.imagem_url} retratoUrl={info?.portrait_url} tamanho={44} />
             {c.condicoes.length > 0 && (
               <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[var(--red2)] border border-[var(--bg2)]" />
             )}

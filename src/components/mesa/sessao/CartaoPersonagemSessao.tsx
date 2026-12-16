@@ -69,7 +69,7 @@ export function CartaoPersonagemSessao({
       )}
 
       <div className="flex items-center gap-2 flex-shrink-0">
-        <Avatar nome={personagem.nome} imagemUrl={personagem.imagem_url} tamanho={44} />
+        <Avatar nome={personagem.nome} imagemUrl={personagem.imagem_url} retratoUrl={personagem.portrait_url} tamanho={44} />
         <div className="min-w-0 flex-1">
           <h2 className="font-cinzel text-[var(--gold)] text-sm font-bold truncate leading-tight">{personagem.nome}</h2>
           {subtitulo && <p className="text-[var(--text3)] text-[10px] font-crimson leading-tight">{subtitulo}</p>}

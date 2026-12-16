@@ -174,7 +174,7 @@ export function AbaMochila({
                       onClick={() => confirmarPassagem(d)}
                       className="flex flex-col items-center gap-1 min-h-[64px] disabled:opacity-40"
                     >
-                      <Avatar nome={d.nome} imagemUrl={d.imagemUrl} tamanho={44} />
+                      <Avatar nome={d.nome} imagemUrl={d.imagemUrl} retratoUrl={d.retratoUrl} tamanho={44} />
                       <span className="text-[11px] text-[var(--text3)] truncate w-full text-center font-crimson">{d.nome}</span>
                     </button>
                   ))}

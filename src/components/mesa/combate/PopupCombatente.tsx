@@ -37,7 +37,7 @@ export function PopupCombatente({
         onClick={e => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 mb-3">
-          <Avatar nome={c.nome} imagemUrl={info?.imagem_url} tamanho={48} />
+          <Avatar nome={c.nome} imagemUrl={info?.imagem_url} retratoUrl={info?.portrait_url} tamanho={48} />
           <div className="min-w-0 flex-1">
             <p className="font-cinzel text-[var(--gold)] font-bold text-base truncate">{c.nome}{estaMorto ? ' 💀' : ''}</p>
             {c.ausente && <p className="text-[var(--text3)] text-xs font-crimson">Ausente</p>}

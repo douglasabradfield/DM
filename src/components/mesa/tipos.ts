@@ -88,10 +88,12 @@ export interface Destinatario {
   id: string
   nome: string
   imagemUrl?: string | null
+  retratoUrl?: string | null
 }
 
 export interface InfoPersonagem {
   imagem_url: string | null
+  portrait_url?: string | null
   classe: string | null
   nivel: number | null
   deslocamento: number | null
