@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useMemo, useRef } from 'react'
+import { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
@@ -8,6 +8,8 @@ import { useCampanha } from '@/store/campanha'
 import type { Personagem } from '@/types/dnd'
 import { BotaoRunico } from '@/components/ui/BotaoRunico'
 import { PainelGrimorio } from '@/components/ui/PainelGrimorio'
+import { CharacterAvatar } from '@/components/personagem/CharacterAvatar'
+import { ImageLightbox } from '@/components/personagem/ImageLightbox'
 import { BotaoImportarFicha } from '@/components/personagem/BotaoImportarFicha'
 import { Plus, RefreshCw, Users, Download, MoreVertical, X, Eye, EyeOff } from 'lucide-react'
 import toast from 'react-hot-toast'
@@ -73,12 +75,28 @@ function CardPersonagem({
   const pct = p.pv_maximo > 0 ? (p.pv_atual / p.pv_maximo) * 100 : 0
   const corPV = pct > 50 ? 'var(--green2)' : pct > 25 ? '#f59e0b' : 'var(--red2)'
   const menuRef = useRef<HTMLDivElement>(null)
+  const [lightbox, setLightbox] = useState(false)
+  const imagemAmpliada = p.imagem_url || p.portrait_url || null
+  const fecharLightbox = useCallback(() => setLightbox(false), [])
 
   return (
     <div className="relative">
+      {lightbox && imagemAmpliada && <ImageLightbox src={imagemAmpliada} nome={p.nome} onFechar={fecharLightbox} />}
       <Link href={inativo || !podeEditar ? '#' : `/personagens/${p.id}`} onClick={e => (inativo || !podeEditar) && e.preventDefault()}>
         <div className={`bg-[var(--surface)] border-2 rounded-xl overflow-hidden transition-all cursor-pointer ${inativo ? 'opacity-50 grayscale' : podeEditar ? 'hover:opacity-90' : 'cursor-default'} ${estilo.borda}`}>
           <div className={`${estilo.header} px-4 py-3 flex items-start justify-between`}>
+            {imagemAmpliada ? (
+              <button
+                type="button"
+                aria-label={`Ampliar imagem de ${p.nome}`}
+                onClick={e => { e.preventDefault(); e.stopPropagation(); setLightbox(true) }}
+                className="flex-shrink-0 mr-3 rounded-full cursor-zoom-in"
+              >
+                <CharacterAvatar nome={p.nome} retratoUrl={p.portrait_url} artUrl={p.imagem_url} tamanho={48} />
+              </button>
+            ) : (
+              <div className="flex-shrink-0 mr-3"><CharacterAvatar nome={p.nome} tamanho={48} /></div>
+            )}
             <div className="min-w-0 flex-1">
               <h3 className={`font-cinzel font-bold text-base leading-tight truncate ${estilo.texto}`}>
                 {p.nome}

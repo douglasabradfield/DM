@@ -7,6 +7,8 @@ import toast from 'react-hot-toast'
 import { createClient } from '@/lib/supabase/client'
 import { BotaoRunico } from '@/components/ui/BotaoRunico'
 import { CharacterAvatar } from '@/components/personagem/CharacterAvatar'
+import { ImageLightbox } from '@/components/personagem/ImageLightbox'
+import { ZoomIn } from 'lucide-react'
 import {
   BUCKET_IMAGENS_PERSONAGEM, caminhoNoBucket, recortarParaWebp, redimensionarParaWebp,
   validarArquivoImagem, type AreaPixels,
@@ -34,6 +36,8 @@ export function CharacterImageUploader({ personagemId, nome, imagemUrl, portrait
   const [enviando, setEnviando] = useState<Campo | null>(null)
   const [link, setLink] = useState('')
   const [fonteRecorte, setFonteRecorte] = useState<string | null>(null)
+  const [lightbox, setLightbox] = useState<string | null>(null)
+  const fecharLightbox = useCallback(() => setLightbox(null), [])
 
   const supabase = createClient()
 
@@ -140,15 +144,31 @@ export function CharacterImageUploader({ personagemId, nome, imagemUrl, portrait
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-3">
-        <CharacterAvatar nome={nome} retratoUrl={portraitUrl} artUrl={imagemUrl} tamanho={56} />
+        {(portraitUrl || imagemUrl) ? (
+          <button type="button" onClick={() => setLightbox(portraitUrl || imagemUrl)} aria-label="Ampliar retrato" className="rounded-full cursor-zoom-in">
+            <CharacterAvatar nome={nome} retratoUrl={portraitUrl} artUrl={imagemUrl} tamanho={56} />
+          </button>
+        ) : (
+          <CharacterAvatar nome={nome} tamanho={56} />
+        )}
         <p className="text-[var(--text3)] text-xs font-crimson">
           Retrato redondo (mesa e batalha). Sem retrato, usa o topo da arte.
         </p>
       </div>
 
       {imagemUrl && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={imagemUrl} alt={nome} className="w-full h-28 object-cover rounded border border-[var(--border)]" onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
+        <button
+          type="button"
+          onClick={() => setLightbox(imagemUrl)}
+          aria-label="Ampliar imagem"
+          className="relative block w-full cursor-zoom-in rounded border border-[var(--border)] bg-[var(--bg3)] overflow-hidden"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={imagemUrl} alt={nome} className="w-full object-contain max-h-80 mx-auto" onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
+          <span className="absolute bottom-1 right-1 w-7 h-7 rounded-full bg-black/60 text-white flex items-center justify-center">
+            <ZoomIn size={16} />
+          </span>
+        </button>
       )}
 
       {podeEditar && (
@@ -180,6 +200,8 @@ export function CharacterImageUploader({ personagemId, nome, imagemUrl, portrait
           </div>
         </>
       )}
+
+      {lightbox && <ImageLightbox src={lightbox} nome={nome} onFechar={fecharLightbox} />}
 
       {fonteRecorte && (
         <ModalRecorte
