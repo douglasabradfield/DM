@@ -59,7 +59,7 @@ export function BandejaAlvos({
                     (c.morto || c.ausente) && 'opacity-50'
                   )}
                 >
-                  <Avatar nome={c.nome} imagemUrl={info?.imagem_url} tamanho={32} />
+                  <Avatar nome={c.nome} imagemUrl={info?.imagem_url} retratoUrl={info?.portrait_url} tamanho={32} />
                   <span className={cn('flex-1 min-w-0 truncate font-crimson text-sm', marcado ? 'text-[var(--gold)]' : 'text-[var(--text)]')}>
                     {c.nome}
                   </span>

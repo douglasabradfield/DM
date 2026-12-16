@@ -162,7 +162,7 @@ export function MesaCliente() {
     let cancelado = false
     createClient()
       .from('personagens')
-      .select('id, imagem_url, classe, nivel, deslocamento, user_id')
+      .select('id, imagem_url, portrait_url, classe, nivel, deslocamento, user_id')
       .in('id', ids)
       .then(({ data }) => {
         if (cancelado || !data) return
@@ -767,10 +767,10 @@ export function MesaCliente() {
     : emModoSessao
       ? personagensPresentes
           .filter(p => p.id !== personagemMochila.id)
-          .map(p => ({ id: p.id, nome: p.nome, imagemUrl: p.imagem_url }))
+          .map(p => ({ id: p.id, nome: p.nome, imagemUrl: p.imagem_url, retratoUrl: p.portrait_url }))
       : combatentes
           .filter((c): c is typeof c & { personagem_id: string } => !!c.personagem_id && c.personagem_id !== personagemMochila.id)
-          .map(c => ({ id: c.personagem_id, nome: c.nome, imagemUrl: infoPersonagens[c.personagem_id]?.imagem_url }))
+          .map(c => ({ id: c.personagem_id, nome: c.nome, imagemUrl: infoPersonagens[c.personagem_id]?.imagem_url, retratoUrl: infoPersonagens[c.personagem_id]?.portrait_url }))
   const abaMochila = personagemMochila && contextoMochila ? (
     <AbaMochila
       key={personagemMochila.id}
@@ -890,7 +890,7 @@ export function MesaCliente() {
             contexto={{ sessaoId: sessaoAtiva.id }}
             destinatarios={personagensPresentes
               .filter(p => p.id !== personagemOperadoSessao.id)
-              .map(p => ({ id: p.id, nome: p.nome, imagemUrl: p.imagem_url }))}
+              .map(p => ({ id: p.id, nome: p.nome, imagemUrl: p.imagem_url, retratoUrl: p.portrait_url }))}
             onFechar={() => setModalItemSessaoAberto(false)}
           />
         )}
@@ -901,7 +901,7 @@ export function MesaCliente() {
             sessaoId={sessaoAtiva.id}
             destinatarios={personagensPresentes
               .filter(p => p.id !== personagemOperadoSessao.id)
-              .map(p => ({ id: p.id, nome: p.nome, imagemUrl: p.imagem_url }))}
+              .map(p => ({ id: p.id, nome: p.nome, imagemUrl: p.imagem_url, retratoUrl: p.portrait_url }))}
             onFechar={() => setModalOuroAberto(false)}
           />
         )}
@@ -1055,7 +1055,7 @@ export function MesaCliente() {
           contexto={{ batalhaId, combatenteId: combatenteOperado.id }}
           destinatarios={combatentes
             .filter((c): c is typeof c & { personagem_id: string } => !!c.personagem_id && c.personagem_id !== combatenteOperado.personagem_id)
-            .map(c => ({ id: c.personagem_id, nome: c.nome, imagemUrl: infoPersonagens[c.personagem_id]?.imagem_url }))}
+            .map(c => ({ id: c.personagem_id, nome: c.nome, imagemUrl: infoPersonagens[c.personagem_id]?.imagem_url, retratoUrl: infoPersonagens[c.personagem_id]?.portrait_url }))}
           onFechar={() => setModalItemAberto(false)}
         />
       )}
@@ -1082,7 +1082,7 @@ export function MesaCliente() {
           sessaoId={sessaoAtiva.id}
           destinatarios={personagensSessao
             .filter(p => p.id !== personagemCombate.id)
-            .map(p => ({ id: p.id, nome: p.nome, imagemUrl: p.imagem_url }))}
+            .map(p => ({ id: p.id, nome: p.nome, imagemUrl: p.imagem_url, retratoUrl: p.portrait_url }))}
           onFechar={() => setModalOuroAberto(false)}
         />
       )}

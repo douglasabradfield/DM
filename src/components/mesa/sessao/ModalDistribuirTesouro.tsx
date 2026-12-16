@@ -146,7 +146,7 @@ export function ModalDistribuirTesouro({
             return (
               <button key={p.id} onClick={() => alternarDestinatario(p.id)} className="flex flex-col items-center gap-0.5 w-14">
                 <div className="rounded-full p-0.5" style={{ boxShadow: ativo ? '0 0 0 2px var(--gold)' : '0 0 0 1px var(--border)' }}>
-                  <Avatar nome={p.nome} imagemUrl={p.imagem_url} tamanho={40} />
+                  <Avatar nome={p.nome} imagemUrl={p.imagem_url} retratoUrl={p.portrait_url} tamanho={40} />
                 </div>
                 <span className="text-[9px] text-[var(--text3)] truncate w-full text-center font-crimson">{p.nome}</span>
               </button>

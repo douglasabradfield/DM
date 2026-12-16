@@ -134,7 +134,7 @@ export function ModalItem({
                       onClick={() => darPara(d)}
                       className="flex flex-col items-center gap-1 disabled:opacity-40"
                     >
-                      <Avatar nome={d.nome} imagemUrl={d.imagemUrl} tamanho={44} />
+                      <Avatar nome={d.nome} imagemUrl={d.imagemUrl} retratoUrl={d.retratoUrl} tamanho={44} />
                       <span className="text-[9px] text-[var(--text3)] truncate w-full text-center font-crimson">{d.nome}</span>
                     </button>
                   ))}

@@ -27,7 +27,7 @@ export function BarraParticipantesSessao({
         return (
           <div key={p.id} className="flex-shrink-0 flex flex-col items-center gap-0.5 w-14">
             <div className="rounded-full p-0.5" style={{ boxShadow: anel }}>
-              <Avatar nome={p.nome} imagemUrl={p.imagem_url} tamanho={44} />
+              <Avatar nome={p.nome} imagemUrl={p.imagem_url} retratoUrl={p.portrait_url} tamanho={44} />
             </div>
             <span className="text-[9px] text-[var(--text3)] truncate w-full text-center font-crimson">{p.nome}</span>
           </div>
